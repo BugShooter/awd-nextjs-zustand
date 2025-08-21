@@ -1,9 +1,10 @@
 /* components/Cart.js */
 import React from 'react';
-import { useCart } from '../context/CartContext';
+import { useCartStore } from '../store/useAppStore';
 
 function Cart() {
-  const { cartItems, removeFromCart } = useCart();
+  const cartItems = useCartStore((state) => state.cartItems);
+  const removeFromCart = useCartStore((state) => state.removeFromCart);
 
   console.log('Cart rendered');
 

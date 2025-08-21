@@ -1,6 +1,6 @@
 /* components/BookList.js */
 import React, {useEffect, useState} from 'react';
-import {useFilter} from '../context/FilterContext';
+import { useFilterStore } from '../store/useAppStore';
 import BookItem from './BookItem';
 
 export type Book = {
@@ -17,7 +17,7 @@ const allBooks: Book[] = [
 ];
 
 function BookList() {
-    const {searchTerm} = useFilter();
+    const searchTerm = useFilterStore((state) => state.searchTerm);
     const [filteredBooks, setFilteredBooks] = useState(allBooks);
 
     useEffect(() => {

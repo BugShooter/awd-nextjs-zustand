@@ -1,10 +1,10 @@
 /* components/BookItem.js */
 import React from 'react';
-import { useCart } from '../context/CartContext';
+import { useCartStore } from '../store/useAppStore';
 import {Book} from "./BookList";
 
 function BookItem({ book }: {book: Book}) {
-  const { addToCart } = useCart();
+  const addToCart = useCartStore((state) => state.addToCart);
 
   const handleAddClick = () => {
     addToCart(book);

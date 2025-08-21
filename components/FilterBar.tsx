@@ -1,13 +1,14 @@
 /* components/FilterBar.js */
-import React, {ChangeEvent} from 'react';
-import { useFilter } from '../context/FilterContext';
+import React, { ChangeEvent } from 'react';
+import { useFilterStore } from '../store/useAppStore';
 
 function FilterBar() {
-  // Get searchTerm and setSearchTerm from FilterContext
-  const { searchTerm, setSearchTerm } = useFilter();
+  // Get searchTerm and setSearchTerm from Zustand store
+  const searchTerm = useFilterStore((state) => state.searchTerm);
+  const setSearchTerm = useFilterStore((state) => state.setSearchTerm);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value); // Updates context state
+    setSearchTerm(e.target.value); // Updates store state
   };
 
   console.log('FilterBar rendered');
